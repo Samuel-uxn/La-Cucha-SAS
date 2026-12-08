@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta de página web</title>
+<style>
+  a.card{color:inherit;text-decoration:none;font-size:1.2rem;font-weight:600}
+a.card:hover{border-color:var(--acc)}
+:root{--bg:#050507;--fg:#f5f5f7;--mut:#8e8e93;--card:#141418;--line:#26262c;--acc:#5ac8fa;--ok:#30d158;--no:#ff6b6b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:17px/1.55 "Helvetica Neue",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+section{padding:110px 6vw;max-width:1100px;margin:auto}
+h1{font-size:clamp(2.6rem,8vw,5.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+h2{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.03em;font-weight:700;margin-bottom:18px}
+p.lead{color:var(--mut);font-size:1.2rem;max-width:620px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.hero p.lead{margin:22px 0 30px}
+.meta{color:var(--mut);font-size:.95rem}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.card h3{font-size:1.15rem;margin-bottom:10px}
+ul{list-style:none;padding:0}
+li{padding:7px 0 7px 26px;position:relative;color:#d6d6db}
+.yes li::before{content:"✓";position:absolute;left:0;color:var(--ok)}
+.no li::before{content:"–";position:absolute;left:4px;color:var(--no)}
+.big{font-size:clamp(3rem,10vw,6.5rem);font-weight:700;letter-spacing:-.04em;line-height:1}
+.mut{color:var(--mut)}
+/* demo de color */
+.demo{display:flex;flex-direction:column;align-items:center;margin-top:40px;gap:22px}
+.orb{width:min(280px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),var(--c) 38%,#000 135%);box-shadow:0 40px 80px -20px var(--c);transition:background .5s,box-shadow .5s;animation:flot 6s ease-in-out infinite}
+@keyframes flot{50%{transform:translateY(-14px) rotate(4deg)}}
+.dots{display:flex;gap:12px}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid transparent;background:var(--c);cursor:pointer;outline:none;transition:transform .2s}
+.dot:hover,.dot:focus-visible{transform:scale(1.15)}
+.dot.on{border-color:#fff}
+/* productos */
+.prod{text-align:center;padding:34px 22px}
+.prod .orb{width:150px;margin:0 auto 22px;animation:none}
+.prod:hover .orb{transform:translateY(-6px) rotate(6deg)}
+.prod .orb{transition:transform .5s,background .5s,box-shadow .5s}
+.prod .dots{justify-content:center;margin:14px 0}
+.prod .dot{width:22px;height:22px}
+.price{font-size:1.3rem;font-weight:600}
+/* revelar al hacer scroll */
+.rv{opacity:0;transform:translateY(46px) scale(.97);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+/* cronograma */
+.tl{border-left:2px solid var(--line);margin-top:40px;padding-left:28px}
+.tl div{position:relative;padding-bottom:30px}
+.tl div::before{content:"";position:absolute;left:-36px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+.tl b{display:block;font-size:1.1rem}
+.pay{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px}
+.pay .card{flex:1;min-width:200px}
+.note{border-left:3px solid var(--acc);padding:6px 0 6px 18px;color:#cfcfd4;margin-top:30px;max-width:680px}
+footer{padding:60px 6vw;text-align:center;color:var(--mut);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.rv{transition:none;opacity:1;transform:none;filter:none}.orb{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="meta rv"><span data-c="proveedor"></span> · <span data-c="fecha"></span> · <span data-c="ciudad"></span></p>
+  <h1 class="rv">Una página web<br>tan bien hecha<br>como tus productos.</h1>
+  <p class="lead rv">Propuesta para <b data-c="empresa"></b>: un sitio que muestra cada pieza impresa en 3D con animaciones suaves, colores que se pueden cambiar y precios claros.</p>
+  <p class="meta rv">Entrega en <span data-c="semanas"></span> semanas · Inversión <span data-c="precioTxt"></span></p>
+</section>
+
+<section>
+  <h2 class="rv">Lo que incluye la versión 1.</h2>
+  <p class="lead rv">Un sitio estático, enfocado en diseño y en mostrar el producto.</p>
+  <div class="grid">
+    <div class="card rv yes"><h3>Incluido</h3><ul id="incluye"></ul></div>
+    <div class="card rv no"><h3>Queda para la versión 2</h3><ul id="noincluye"></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">Así cambia un producto de color.</h2>
+  <p class="lead rv">Prueba los tonos. En tu sitio, cada producto tendrá su modelo 3D real girando y los colores que ya fabrican.</p>
+  <div class="demo rv">
+    <div class="orb" id="demoOrb"></div>
+    <div class="dots" id="demoDots"></div>
+    <p class="meta" id="demoName"></p>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">Cada producto nuevo aparece con animación.</h2>
+  <p class="lead rv">El catálogo se arma desde una lista. Agregar un producto es sumar una línea: la tarjeta, el precio, los colores y la animación de entrada se crean solas.</p>
+  <div class="grid" id="catalogo"></div>
+</section>
+
+<section>
+  <h2 class="rv">Tiempo de entrega.</h2>
+  <p class="lead rv"><span data-c="semanas"></span> semanas desde que recibo la información completa.</p>
+  <div class="tl" id="cronograma"></div>
+  <p class="note rv">Cada fase se aprueba por escrito o reunión online.</p>
+</section>
+
+<section>
+  <h2 class="rv">Inversión.</h2>
+  <div class="rv" style="margin-top:30px"><div class="big" id="precio"></div><p class="mut">COP · versión 1 completa</p></div>
+  <div class="pay">
+    <div class="card rv" id="card1"><p class="mut">Al empezar</p><div class="price" id="p1"></div></div>
+    <div class="card rv" id="card2"><p class="mut" id="lbl2">Al entregar</p><div class="price" id="p2"></div></div>
+  </div>
+  <div class="grid">
+    <div class="card rv"><h3>Versión 2: se cotiza aparte</h3><ul id="v2"></ul><p class="mut" style="margin-top:12px">Valor definido al terminar la versión 1, según el alcance que elijan.</p></div>
+    <div class="card rv"><h3>Costos que paga el cliente directo</h3><ul id="externos"></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">Lo que necesito de ustedes.</h2>
+  <p class="lead rv">Mientras más completo llegue esto, más rápido avanzamos.</p>
+  <div class="grid" id="pedir"></div>
+</section>
+
+<section>
+  <h2 class="rv">Sobre Google y el SEO.</h2>
+  <p class="lead rv">El SEO es preparar la página para que Google la entienda y la muestre cuando alguien busque lo que ustedes venden.</p>
+  <div class="grid">
+    <div class="card rv yes"><h3>Lo que dejo hecho</h3><ul id="seoSi"></ul></div>
+    <div class="card rv no"><h3>Lo que nadie puede prometer</h3><ul id="seoNo"></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">Condiciones.</h2>
+  <div class="grid" id="condiciones"></div>
+</section>
+<section>
+  <h2 class="rv">Hablemos.</h2>
+  <p class="lead rv">Si la propuesta te sirve, escríbeme y empezamos.</p>
+  <div class="pay">
+    <a class="card rv" id="cWa" target="_blank" rel="noopener"></a>
+    <a class="card rv" id="cMail"></a>
+  </div>
+</section>
+
+<footer>Propuesta de <span data-c="proveedor"></span> para <span data-c="empresa"></span> </footer>
+
+<script>
+/* ============================================================
+   EDITA SOLO ESTE BLOQUE. Todo lo demás se arma solo.
+   ============================================================ */
+const CFG = {
+  empresa:   "La Chucha",
+  proveedor: "Samuel Julián Castillo Muñoz",
+  ciudad:    "Bogotá",
+  fecha:     "28 de noviembre de 2026",
+  precio:    200000,          // precio de la versión 1 en COP
+  anticipo:  0,               // 0 = todo al entregar. 0.5 = 50% al empezar
+  semanas:   4,
+  telefono:  "320 396 1723",
+  whatsapp:  "+573203961723",   // con 57 adelante, sin espacios ni +
+  email:     "castillo.samuel.702@gmail.com"    
+};
+
+/* Para agregar un producto, copia una línea y cambia los datos.
+   Los colores son códigos hexadecimales. */
+const PRODUCTOS = [
+  { nombre: "Producto uno",   desc: "Breve descripción del producto.", precio: 45000, colores: ["#e8e8ea","#1c1c1e","#ff453a"] },
+  { nombre: "Producto dos",   desc: "Breve descripción del producto.", precio: 62000, colores: ["#5ac8fa","#ffd60a","#30d158","#bf5af2"] },
+  { nombre: "Producto tres",  desc: "Breve descripción del producto.", precio: 38000, colores: ["#ff9f0a","#e8e8ea"] }
+  // { nombre: "Producto cuatro", desc: "…", precio: 50000, colores: ["#ff375f"] },
+];
+
+const INCLUYE = [
+  "Una página de diseño limpio, inspirado en las páginas de producto de Apple",
+  "Animaciones al hacer scroll",
+  "Visor 3D giratorio con selector de colores (hasta 5 productos)",
+  "Catálogo con precios informativos",
+  "Botón de WhatsApp para hacer pedidos",
+  "Adaptada a celular, tableta y computador",
+  "SEO base y registro en Google Search Console",
+  "Publicación del sitio y entrega de archivos"
+];
+const NO_INCLUYE = [
+  "Carrito y pagos en línea",
+  "Conexión con Siigo y facturación",
+  "Una página individual por producto",
+  "SEO mensual continuo",
+  "Productos 3D adicionales"
+];
+const CRONOGRAMA = [
+  ["Semana 1", "Reunión inicial", "Recibo modelos 3D, logo, fotos, textos y referencias."],
+  ["Semana 2", "Diseño", "Presento el diseño de la página. Ustedes lo aprueban o piden ajustes."],
+  ["Semana 3", "Modelos 3D y visor", "Preparo los modelos, asigno materiales y construyo el selector de colores."],
+  ["Semana 4", "Animaciones, SEO y entrega", "Animaciones finales, pruebas en celular, SEO base y publicación."]
+];
+const V2 = ["Tienda con carrito", "Pasarela de pagos (Wompi, ePayco u otra)", "Conexión con Siigo para facturar", "Páginas individuales por producto", "SEO mensual"];
+const EXTERNOS = ["Hosting (el servidor donde vive la página)", "Dominio (por ejemplo, tuempresa.com)", "Comisiones de la pasarela de pagos (V2)"];
+const PEDIR = [
+  ["Marca", ["Logo en buena calidad", "Colores y tipografías de la marca", "Textos: quiénes son y qué hacen"]],
+  ["Modelos 3D", ["Archivos en GLB, STL, OBJ o STEP (mejor GLB)", "Cuántos productos y cuántos colores tiene cada uno", "Cuáles productos quieren en el visor 3D"]],
+  ["Fotos y contenido", ["Fotos reales de cada producto en cada color", "Precio de cada producto", "Videos cortos, si tienen"]],
+  ["Datos de contacto", ["Número de WhatsApp para pedidos", "Instagram y otras redes", "Dirección, si atienden al público"]],
+];
+const SEO_SI = ["Título y descripción en cada sección", "Texto con las palabras que la gente busca", "Carga rápida, incluso con modelos 3D", "Registro en Google Search Console y sitemap"];
+const SEO_NO = ["Aparecer en el primer lugar de Google", "Resultados inmediatos: suelen tardar de 3 a 6 meses", "Posicionamiento sin contenido nuevo constante"];
+const CONDICIONES = [
+  ["Cambios", "Incluye rondas de ajustes sobre lo aprobado y cambios adicionales."],
+  ["Respuestas", "Ustedes responden y aprueban en máximo 4 días. Si no, el plazo se corre."],
+  ["Garantía", "30 días después de la entrega para corregir errores del alcance aprobado."],
+  ["Propiedad", "Al recibir el pago final, los archivos y el diseño pasan a ser de la empresa."]
+];
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
+const lista = (id, arr) => $(id).innerHTML = arr.map(t => `<li>${t}</li>`).join("");
+
+document.querySelectorAll("[data-c]").forEach(e => {
+  const k = e.dataset.c;
+  e.textContent = k === "precioTxt" ? cop(CFG.precio) + " COP" : CFG[k];
+});
+$("precio").textContent = cop(CFG.precio);
+$("cWa").href = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent("Hola, vi la propuesta de la página web");
+$("cWa").textContent = "WhatsApp: " + CFG.telefono;
+$("cMail").href = "mailto:" + CFG.email;
+$("cMail").textContent = CFG.email;
+if (CFG.anticipo > 0) {
+  $("p1").textContent = cop(CFG.precio * CFG.anticipo);
+} else {
+  $("card1").remove();                       // sin anticipo: se quita la tarjeta
+  $("lbl2").textContent = "Todo al entregar";
+}
+$("p2").textContent = cop(CFG.precio * (1 - CFG.anticipo));
+lista("incluye", INCLUYE); lista("noincluye", NO_INCLUYE);
+lista("v2", V2); lista("externos", EXTERNOS);
+lista("seoSi", SEO_SI); lista("seoNo", SEO_NO);
+
+$("cronograma").innerHTML = CRONOGRAMA.map(([s, t, d]) =>
+  `<div class="rv"><b>${s}: ${t}</b><span class="mut">${d}</span></div>`).join("");
+$("pedir").innerHTML = PEDIR.map(([t, l]) =>
+  `<div class="card rv yes"><h3>${t}</h3><ul>${l.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+$("condiciones").innerHTML = CONDICIONES.map(([t, d]) =>
+  `<div class="card rv"><h3>${t}</h3><p class="mut">${d}</p></div>`).join("");
+
+/* Selector de colores: se usa en la demo y en cada producto */
+function selector(orb, dots, colores, onPick) {
+  dots.innerHTML = "";
+  colores.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "dot"; b.style.setProperty("--c", c);
+    b.setAttribute("aria-label", "Color " + c);
+    b.onclick = () => {
+      orb.style.setProperty("--c", c);
+      dots.querySelectorAll(".dot").forEach(d => d.classList.remove("on"));
+      b.classList.add("on"); onPick && onPick(c);
+    };
+    dots.appendChild(b);
+    if (i === 0) b.click();
+  });
+}
+const nombresColor = { "#e8e8ea": "Blanco", "#1c1c1e": "Negro", "#ff453a": "Rojo", "#5ac8fa": "Azul cielo", "#ffd60a": "Amarillo", "#30d158": "Verde", "#bf5af2": "Violeta", "#ff9f0a": "Naranja" };
+selector($("demoOrb"), $("demoDots"), ["#5ac8fa","#ff453a","#ffd60a","#30d158","#bf5af2","#e8e8ea"],
+  c => $("demoName").textContent = "Color: " + (nombresColor[c] || c));
+
+/* Catálogo: cada producto de la lista se dibuja y se anima solo */
+PRODUCTOS.forEach(p => {
+  const el = document.createElement("div");
+  el.className = "card prod rv";
+  el.innerHTML = `<div class="orb"></div><h3>${p.nombre}</h3><p class="mut">${p.desc}</p><div class="dots"></div><div class="price">${cop(p.precio)}</div>`;
+  $("catalogo").appendChild(el);
+  selector(el.querySelector(".orb"), el.querySelector(".dots"), p.colores);
+});
+
+/* Animación de entrada: aplica a todo lo que tenga la clase "rv" */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll(".rv").forEach(el => {
+  const hermanos = [...el.parentElement.children].filter(x => x.classList.contains("rv"));
+  el.style.transitionDelay = Math.min(hermanos.indexOf(el), 5) * 0.12 + "s";
+  io.observe(el);
+});
+</script>
+</body>
+</html>
