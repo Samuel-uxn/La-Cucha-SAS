@@ -1,0 +1,57 @@
+:root{/*definir colores*/
+    --bg:#fff;
+    --alt:#f5f5f7;
+    --fg:#1d1d1f;
+    --mut: #6e6e73;
+    --line: #d9d9de;
+}
+
+*{/*quitar margenes*/
+    box-sizing: border-box;
+    margin: 0;
+}
+html{/*scroll suave*/
+    scroll-behavior: smooth;
+}
+body{
+    background: var(--bg);
+    color: var(--fg);
+    font:17px/1.55 "Helvetica Neue",Inter,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+}
+a{
+    color:inherit;
+    text-decoration:none
+}
+img{/*Imagenes responsivas*/
+    max-width:100%;
+    display:block
+}
+:focus-visible{/*Esto es para personas q navegan con el teclado en vez de mouse*/
+    outline:2px solid #0071e3;outline-offset:3px
+}
+.wrap{
+    max-width: 1100px;
+    margin: auto;
+    padding:0 5vw;
+}
+h1{
+    font-size:clamp(32px,5vw,56px);
+    font-weight:600;
+    letter-spacing:-.02em;
+    line-height:1.1
+}
+
+h2{
+    font-size:clamp(1.8rem, 4.5vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -.03em;
+}
+.lead{
+    color:var(--mut);
+    font-size:1.2rem;
+    max-width:560px;
+    margin-top:16px
+}

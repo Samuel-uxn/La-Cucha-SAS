@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="e">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cucha | Piezas impresas en 3D</title>
+    <meta name="description" content="Diseños únicos impresos en 3D, en los colores que tú elijas. Pídelos por WhatsApp.">
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="bar">
+            <a class="brand" href="index.html">La chucha</a>
+            <button class="burger" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+        <main class="wrap producto" style="padding-top: 90px">
+
+        <div class="producto-visor">
+            <model-viewer id="visor" camera-controls auto-rotate shadow-intensity="1" alt="Modelo 3D del producto"></model-viewer>
+        </div>
+
+        <div class="producto-info">
+            <h1 id="nombre"></h1>
+            <p id="descripcion" class="lead"></p>
+<p class="etq">Color: <strong id="nombre-color"></strong></p>
+<div id="colores" class="opciones"></div>
+
+<div id="bloque-tamanos">
+  <p class="etq">Tamaño</p>
+  <div id="tamanos" class="opciones"></div>
+</div>
+            <p id="precio" class="precio-grande"></p>
+            <a id="whatsapp" class="btn" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+            <p class="nota">El modelo 3D es una vista referencial; el tamaño real es el que elijas arriba.</p>
+        </div>
+
+        </main>
+            <script src="js/productos.js"></script>
+            <script src="js/producto.js"></script>
+            <script src="js/main.js"></script>
+</body>
+</html>

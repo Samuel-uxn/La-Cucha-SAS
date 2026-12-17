@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="e">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cucha | Piezas impresas en 3D</title>
+    <meta name="description" content="Diseños únicos impresos en 3D, en los colores que tú elijas. Pídelos por WhatsApp.">
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="bar">
+            <a class="brand" href="index.html">La chucha</a>
+            <button class="burger" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main style="padding-top: 56px">
+        <div class="wrap" style="padding-top: 90px">
+            <h1 class="rv">Piezas unicas, <br>impresas en 3D </h1>
+            <p class="lead rv">Diseños hechos con cuidado, en los colores que tú elijas.</p>
+            <p class="rv" style="margin-top:28px"><a class="btn" href="productos.html">Ver productos</a></p>
+
+        </div>
+    </main>
+    <section class="vendidos">
+    <div class="wrap">
+        <h2>Los más vendidos</h2>
+        <p class="lead">Elige el color y toca la pieza para verla en 3D.</p>
+        <div id="destacados" class="grid"></div>
+    </div>
+    </section>
+        <script src="js/productos.js"></script>
+        <script src="js/catalogo.js"></script>
+        <script src="js/main.js"></script>
+</body>
+</html>
